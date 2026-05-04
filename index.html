@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工業自動化 × Python 開發工程師</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e14;
+    --bg2: #0f1520;
+    --bg3: #141d2b;
+    --card: #131c28;
+    --border: rgba(0,230,180,0.15);
+    --accent: #00e6b4;
+    --accent2: #00b4e6;
+    --accent-dim: rgba(0,230,180,0.08);
+    --text: #e2eaf5;
+    --muted: #7a8fa8;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Noto Sans TC', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BG ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,230,180,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,230,180,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background: rgba(10,14,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: var(--mono);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2.5rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .h1-accent {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 540px;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.7rem 1.6rem;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0e14;
+    font-weight: 600;
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* ── BADGES ROW ── */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    background: var(--accent-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── SKILL SECTION ── */
+  #skills {
+    padding: 5rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    background: var(--bg3);
+  }
+
+  .skill-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .skill-card h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-card p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── SERVICES SECTION ── */
+  #services {
+    padding: 5rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background: var(--card);
+    transition: background 0.2s;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .service-item:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .service-item:hover { background: var(--bg3); }
+
+  .service-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .service-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .service-price {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .service-note {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT SECTION ── */
+  #contact {
+    padding: 5rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 2rem;
+  }
+
+  .contact-intro {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg2);
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+
+  .contact-item:hover { border-color: var(--accent); }
+
+  .contact-item-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .contact-item-value {
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 0.4rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    #hero, #skills, #services, #contact { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">// kai.dev</span>
+  <ul class="nav-links">
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#services">服務</a></li>
+    <li><a href="#contact">聯絡</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">AVAILABLE FOR FREELANCE</div>
+  <h1>工業自動化<br><span class="h1-accent">× Python 開發</span></h1>
+  <p class="hero-subtitle">工業自動化 × Python 開發工程師</p>
+  <div class="badges">
+    <span class="badge">Mitsubishi PLC</span>
+    <span class="badge">Modbus RTU</span>
+    <span class="badge">Python</span>
+    <span class="badge">Dash / Plotly</span>
+    <span class="badge">ESP32</span>
+    <span class="badge">RS-232 / RS-485</span>
+    <span class="badge">HMI</span>
+    <span class="badge">Node-RED</span>
+  </div>
+  <p class="hero-desc">
+    具備工業自動化與軟體開發雙重背景。熟悉 PLC 程式設計、HMI 介面開發，以及工業通訊協定整合。擅長以 Python 串接硬體設備，將馬達轉速、電流、溫度等現場資料即時視覺化，讓製造現場數據一目了然。無論是工廠數據監控、自動化程式客製化，還是 PLC ↔ 上位機通訊整合，都歡迎討論。
+  </p>
+  <div class="cta-row">
+    <a href="#contact" class="btn btn-primary">開始合作</a>
+    <a href="#services" class="btn btn-outline">查看服務項目</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-label">01 / SKILLS</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">⚙️</span>
+      <h3>PLC 程式設計</h3>
+      <p>Mitsubishi PLC（GX Works）、梯形圖邏輯設計、GOT HMI 開發，具備 HIWIN / Techman 機械手臂整合經驗。</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🔌</span>
+      <h3>工業通訊整合</h3>
+      <p>Modbus RTU / RS-232 / RS-485 協定實作，TCP232 橋接、ESP32 嵌入式通訊，設備資料擷取與驗證。</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🐍</span>
+      <h3>Python 開發</h3>
+      <p>pyserial 串口通訊、資料解析與處理，自動化腳本撰寫，結合硬體設備的應用程式開發。</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">📊</span>
+      <h3>資料視覺化儀表板</h3>
+      <p>Dash / Plotly 即時監控介面、Node-RED 資料流設計，馬達轉速、電流、溫度多通道即時顯示。</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🤖</span>
+      <h3>嵌入式系統</h3>
+      <p>ESP32 / Arduino 開發，串口通訊實作與除錯，ICDT 軟體整合，微控制器資料流驗證。</p>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-card-icon">🏭</span>
+      <h3>製造業數位化</h3>
+      <p>現場設備監控系統規劃、預測性維護資料架構設計，具備學術專題與實際工廠現場雙重經驗。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-label">02 / SERVICES</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="service-list reveal">
+    <div class="service-item">
+      <div>
+        <div class="service-name">PLC 程式設計 / HMI 開發</div>
+        <div class="service-desc">Mitsubishi PLC 梯形圖、GOT HMI 介面、機器動作序列設計</div>
+      </div>
+      <div class="service-price">
+        依規模報價<br>
+        <span class="service-note">歡迎先討論需求</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <div>
+        <div class="service-name">工業通訊整合</div>
+        <div class="service-desc">Modbus RTU / RS-232 設備串接、TCP/IP 橋接、通訊除錯</div>
+      </div>
+      <div class="service-price">
+        依複雜度報價<br>
+        <span class="service-note">含文件交付</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <div>
+        <div class="service-name">Python 監控儀表板</div>
+        <div class="service-desc">Dash / Plotly 即時視覺化介面，支援多通道感測器資料顯示</div>
+      </div>
+      <div class="service-price">
+        依功能報價<br>
+        <span class="service-note">含原始碼</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <div>
+        <div class="service-name">資料擷取與自動化腳本</div>
+        <div class="service-desc">Python 串口資料讀取、CSV 匯出、自動化排程腳本</div>
+      </div>
+      <div class="service-price">
+        時薪制 / 專案制<br>
+        <span class="service-note">彈性配合</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <div>
+        <div class="service-name">技術諮詢</div>
+        <div class="service-desc">自動化架構規劃、設備選型建議、及時問題診斷</div>
+      </div>
+      <div class="service-price">
+        時薪制<br>
+        <span class="service-note">線上</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.78rem; color:var(--muted); margin-top:1rem; font-family:var(--mono);">
+    ✅ 溝通透明，按階段確認進度 &nbsp;·&nbsp; ✅ 提供完整程式說明文件 &nbsp;·&nbsp; ✅ 有學術與現場雙重經驗
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-label">03 / CONTACT</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-box reveal">
+    <p class="contact-intro">
+      有自動化需求、想討論合作方案，或只是想問問可不可行？<br>
+      歡迎直接聯絡，通常 24 小時內回覆。
+    </p>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:kaisan0614@gmail.com">
+        <span class="contact-item-label">EMAIL</span>
+        <span class="contact-item-value">kaisan0614@gmail.com</span>
+      </a>
+      <a class="contact-item" href="https://line.me/ti/p/~dar_81">
+        <span class="contact-item-label">LINE</span>
+        <span class="contact-item-value">dar_81</span>
+      </a>
+      <a class="contact-item" href="#">
+        <span class="contact-item-label">TASKER</span>
+        <span class="contact-item-value">tasker.com.tw 個人頁面</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span class="status-dot"></span>積極接案中 · 台灣</p>
+  <p>工業自動化 × Python 開發工程師</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
